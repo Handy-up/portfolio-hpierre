@@ -1922,7 +1922,6 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 .lang-switch, .meet-chip { background: var(--bg-surface); }
 .lang-switch:hover, .meet-chip:hover { color: var(--accent-ink); }
 .hero-name .accent-text { color: var(--text-primary); }
-.hero-name .accent-text::after { content: '.'; color: var(--accent); }
 .hero-role { color: var(--accent-ink); }
 .hero-actions { position: relative; align-items: center; }
 .hero-scribble {
@@ -2064,6 +2063,49 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 @media (max-width: 560px) {
   .process-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   BOUTONS & PASTILLES PLEINS — plus aucun bouton transparent ou en contour
+   Vert plein (actions) · blanc plein / texte noir (secondaires, tags)
+   ============================================================ */
+:root { --solid-white: #FFFFFF; --solid-ink: #0B0F17; --solid-white-hover: #E2E8F0; }
+
+/* Actions principales : vert plein */
+.btn-primary, .btn-submit, .btn-accent, .project-demo-btn, .project-overlay-btn, .hero-status {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--on-accent);
+}
+.btn-accent:hover, .project-overlay-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.hero-status .status-text, .hero-status .status-cursor, .hero-status .typed-cursor { color: var(--on-accent); }
+
+/* Secondaires et pastilles : blanc plein, texte noir */
+.btn-secondary, .meet-chip, .lang-switch, .skill-chip, .project-tag,
+.edu-cert-tags span, .edu-badge-purple, .social-link, .modal-gh-link, #preview-open-link {
+  background: var(--solid-white);
+  border: 1px solid var(--solid-white);
+  color: var(--solid-ink);
+}
+.btn-secondary:hover, .meet-chip:hover, .lang-switch:hover, .skill-chip:hover,
+.modal-gh-link:hover, #preview-open-link:hover {
+  background: var(--solid-white-hover);
+  border-color: var(--solid-white-hover);
+  color: var(--solid-ink);
+}
+.skill-chip svg { opacity: 1; }
+.social-link:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.project-gh-link {
+  background: var(--solid-white); color: var(--solid-ink);
+  border: 1px solid var(--solid-white); border-radius: 999px;
+  padding: 6px 13px; font-weight: 600;
+}
+.project-gh-link:hover { background: var(--solid-white-hover); color: var(--solid-ink); }
+
+/* Badges de formation pleins */
+.edu-badge-amber { background: #FBBF24; border-color: #FBBF24; color: #1F1300; }
+.edu-badge-green { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 1024px) {
