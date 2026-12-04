@@ -1372,6 +1372,12 @@ function getPortfolioConfigValue(path) {
       publicKey: EMAILJS_PUBLIC_KEY,
       blockHeadless: true,
       limitRate: { id: 'contact-form', throttle: 10000 },
+      /* Requis : sans storageProvider explicite, init() l'efface et limitRate est ignoré */
+      storageProvider: {
+        get: key => { try { return Promise.resolve(localStorage.getItem(key)); } catch { return Promise.resolve(null); } },
+        set: (key, value) => { try { localStorage.setItem(key, value); } catch {} return Promise.resolve(); },
+        remove: key => { try { localStorage.removeItem(key); } catch {} return Promise.resolve(); },
+      },
     });
   }
 
