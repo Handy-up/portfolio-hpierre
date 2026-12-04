@@ -6,25 +6,25 @@
 
 /* ── Variables ────────────────────────────────────────────── */
 :root {
-  /* Palette — indigo nuit, surfaces pleines, accent violet */
-  --bg-deep:       #0B0A1F;   /* fond de page */
-  --bg-primary:    #100E29;   /* sections alternées */
-  --bg-card:       #17153A;   /* cartes */
-  --bg-card-hover: #1D1A47;
-  --bg-surface:    #211E50;   /* champs, puces, icônes */
-  --bg-elevated:   #2A2662;
-  --accent:        #7C5CFF;   /* violet vif */
-  --accent-hover:  #8F74FF;
-  --accent-dim:    #5B3FE0;
-  --accent-ink:    #B6A4FF;   /* texte accent sur fond sombre */
-  --accent-glow:   #241E5C;   /* fond plein « teinté » (badges, hover) */
-  --accent-border: #4A3CA6;
-  --on-accent:     #FFFFFF;
-  --text-primary:  #F4F3FF;
-  --text-secondary:#A9A6CF;
-  --text-muted:    #6F6B9C;
-  --border:        #272452;
-  --border-hover:  #3B3775;
+  /* Palette d'origine — bleu nuit + vert, en surfaces pleines */
+  --bg-deep:       #07090F;   /* fond de page */
+  --bg-primary:    #0C1220;   /* sections alternées */
+  --bg-card:       #111827;   /* cartes */
+  --bg-card-hover: #141E30;
+  --bg-surface:    #1A2540;   /* champs, puces, icônes */
+  --bg-elevated:   #22304F;
+  --accent:        #3ECF8E;   /* vert signature */
+  --accent-hover:  #5AD9A0;
+  --accent-dim:    #2A9A6B;
+  --accent-ink:    #6EE7B7;   /* texte accent sur fond sombre */
+  --accent-glow:   #162A31;   /* fond plein « teinté » (badges, hover) */
+  --accent-border: #1F5A47;
+  --on-accent:     #04120B;
+  --text-primary:  #F1F5F9;
+  --text-secondary:#94A3B8;
+  --text-muted:    #5B6E8C;
+  --border:        #1C2536;
+  --border-hover:  #2B3850;
   --success:       #3ECF8E;
   --danger:        #F87171;
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -1197,7 +1197,7 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 /* ── MODAL GÉNÉRIQUE (projets) ────────────────────────────── */
 .modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(8,7,24,0.94);
+  background: rgba(4,6,12,0.94);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -1279,7 +1279,7 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 /* ── IFRAME / PREVIEW MODAL ───────────────────────────────── */
 .preview-modal-overlay {
   position: fixed; inset: 0;
-  background: rgba(8,7,24,0.94);
+  background: rgba(4,6,12,0.94);
   z-index: 2100;
   display: flex;
   align-items: center;
@@ -1841,7 +1841,7 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 
 
 /* ============================================================
-   REDESIGN — surfaces pleines indigo / accent violet
+   REDESIGN — surfaces pleines bleu nuit / accent vert
    (aucun backdrop-filter ni fond translucide sur cartes, nav, boutons)
    ============================================================ */
 
@@ -1866,7 +1866,7 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
   .mobile-nav-links li a[href="#contact"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); margin-top: 0.5rem; }
 }
 
-/* Boutons : plein violet / contour */
+/* Boutons : plein vert / contour */
 .btn-primary, .btn-secondary, .btn-accent { border-radius: 999px; }
 .btn-primary:hover { box-shadow: none; }
 .btn-secondary { background: var(--bg-deep); border: 1.5px solid var(--border-hover); }
@@ -1907,7 +1907,7 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
   width: 0.62em; height: 0.62em;
   margin-left: 0.08em;
   vertical-align: top;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6A4FF' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5 9 L9 3'/%3E%3Cpath d='M10 12 L19 7'/%3E%3Cpath d='M11 18 L20 16'/%3E%3C/svg%3E") no-repeat center / contain;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236EE7B7' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5 9 L9 3'/%3E%3Cpath d='M10 12 L19 7'/%3E%3Cpath d='M11 18 L20 16'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* Hero */
@@ -1939,14 +1939,9 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
   border: 1px solid var(--border);
   border-radius: 16px;
 }
-.hero-avatar-ring { display: none; }
-.hero-avatar-img {
-  border-radius: 28px;
-  border: 1px solid var(--border-hover);
-  background: var(--bg-card);
-}
+.hero-avatar-bg { border-radius: 50%; transform: none; }
 
-/* Cartes de compétences « services » : flèche ↗, élément actif plein violet */
+/* Cartes de compétences « services » : flèche ↗, élément actif plein vert */
 .skill-featured-card { background: var(--bg-card); border-radius: 18px; padding: 1.25rem; }
 .skill-featured-card::before {
   content: '↗';
@@ -1968,7 +1963,7 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 .skill-featured-card.is-active::before { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
 .skill-featured-card.is-active .skill-icon-wrap { background: var(--bg-deep); border-color: var(--bg-deep); }
 .skill-featured-card.is-active .skill-featured-name { color: var(--on-accent); }
-.skill-featured-card.is-active .skill-featured-desc { color: #E4DDFF; }
+.skill-featured-card.is-active .skill-featured-desc { color: #0B2E20; }
 .skill-featured-card.is-active:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .skill-chip { background: var(--bg-card); }
 .skill-chip:hover { background: var(--bg-surface); border-color: var(--accent-border); }
@@ -2074,7 +2069,9 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 @media (max-width: 1024px) {
   .hero-dot-grid { display:none; }
   .hero-inner { grid-template-columns:1fr; }
-  .hero-avatar-wrap { display:none; }
+  .hero-avatar-wrap { order:-1; justify-content:flex-start; margin-bottom:-1rem; }
+  .hero-avatar-bg, .hero-avatar-ring { display:none; }
+  .hero-avatar-img { width:150px; height:150px; border:3px solid var(--accent-border); }
   .skills-header { grid-template-columns:1fr; gap:1.5rem; }
   .skills-featured { grid-template-columns:repeat(2, 1fr); }
   .projects-grid { grid-template-columns:repeat(2, 1fr); }

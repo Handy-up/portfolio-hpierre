@@ -68,8 +68,8 @@
   const config = {
     dotSize: 3,
     gap: 72,
-    baseColor: { r: 124, g: 92, b: 255, a: 0.22 },
-    activeColor: { r: 182, g: 164, b: 255, a: 0.9 },
+    baseColor: { r: 62, g: 207, b: 142, a: 0.18 },
+    activeColor: { r: 62, g: 207, b: 142, a: 0.82 },
     proximity: 260,
     shockRadius: 150,
     shockStrength: 14,
@@ -1405,7 +1405,7 @@ function getPortfolioConfigValue(path) {
           confirmButton: 'swal-site-confirm'
         },
         buttonsStyling: false,
-        background: '#17153A',
+        background: '#111827',
         color: '#f1f5f9'
       });
       return;
