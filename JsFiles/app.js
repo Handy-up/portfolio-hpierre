@@ -1366,28 +1366,105 @@ function getPortfolioConfigValue(path) {
     alert(`${title}\n${message}`);
   }
 
-  /* Init EmailJS */
+  /* Init EmailJS — bloque les navigateurs sans interface et limite la cadence */
   if (typeof emailjs !== 'undefined') {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
+    emailjs.init({
+      publicKey: EMAILJS_PUBLIC_KEY,
+      blockHeadless: true,
+      limitRate: { id: 'contact-form', throttle: 10000 },
+    });
   }
 
   const form = document.querySelector('.contact-form');
   if (!form) return;
 
+  /* ─── Anti-spam ───────────────────────────────────────────── */
+  const MIN_FILL_MS = 3000;           // un humain met plus de 3 s à remplir le formulaire
+  const formReadyAt = Date.now();
+  const RECAPTCHA_SITE_KEY = cfg.recaptchaSiteKey || '';
+  const captchaBox = form.querySelector('#contact-captcha');
+  let captchaWidgetId = null;
+
+  /* reCAPTCHA v2 : chargé seulement si une clé de site est configurée.
+     Le jeton (g-recaptcha-response) est ajouté au formulaire par Google
+     et vérifié côté serveur par EmailJS. */
+  if (RECAPTCHA_SITE_KEY && captchaBox) {
+    captchaBox.hidden = false;
+    window.onContactRecaptchaLoad = function() {
+      captchaWidgetId = window.grecaptcha.render(captchaBox, {
+        sitekey: RECAPTCHA_SITE_KEY,
+        theme: 'dark',
+      });
+    };
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?onload=onContactRecaptchaLoad&render=explicit';
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  function resetCaptcha() {
+    if (captchaWidgetId !== null && window.grecaptcha) window.grecaptcha.reset(captchaWidgetId);
+  }
+
+  /* Repère les chaînes aléatoires du type « nKIYUouHSiVOLZyxy » :
+     un seul « mot » long, sans espace, avec beaucoup de majuscules internes. */
+  function looksRandom(value) {
+    if (!value || /\s/.test(value) || value.length < 10) return false;
+    if (!/^[A-Za-z]+$/.test(value)) return false;
+    const innerCaps = (value.slice(1).match(/[A-Z]/g) || []).length;
+    return innerCaps >= 3;
+  }
+
+  /* Réponse identique à un vrai envoi : le robot ne sait pas qu'il est bloqué */
+  function fakeSuccess() {
+    showAlert('success', 'Message envoyé', 'Merci pour ton message. Je te réponds dans les 24h.');
+    form.reset();
+    resetCaptcha();
+  }
+
   form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    /* Validation rapide */
     const nom     = form.querySelector('#nom').value.trim();
     const email   = form.querySelector('#email').value.trim();
+    const sujet   = form.querySelector('#sujet').value.trim();
     const message = form.querySelector('#message').value.trim();
+    const honeypot = form.querySelector('#website')?.value || '';
 
+    /* Pièges anti-robots : on ignore l'envoi en silence */
+    if (honeypot || Date.now() - formReadyAt < MIN_FILL_MS) {
+      fakeSuccess();
+      return;
+    }
+
+    /* Validation */
     if (!nom || !email || !message) {
       showAlert('error', 'Champs manquants', 'Veuillez remplir tous les champs obligatoires.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if ([nom, sujet, message].some(looksRandom)) {
+      fakeSuccess();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email) || email.length > 254) {
       showAlert('error', 'Email invalide', 'Veuillez entrer une adresse email valide.');
+      return;
+    }
+    if (message.length < 10 || !/\s/.test(message)) {
+      showAlert('error', 'Message trop court', 'Décris ta demande en quelques mots (au moins 10 caractères).');
+      return;
+    }
+    if (nom.length > 100 || sujet.length > 150 || message.length > 5000) {
+      showAlert('error', 'Message trop long', 'Raccourcis ton nom, ton sujet ou ton message.');
+      return;
+    }
+    if (captchaWidgetId !== null && !window.grecaptcha.getResponse(captchaWidgetId)) {
+      showAlert('error', 'Vérification requise', 'Coche la case « Je ne suis pas un robot » avant d’envoyer.');
+      return;
+    }
+    if (RECAPTCHA_SITE_KEY && captchaWidgetId === null) {
+      showAlert('error', 'Vérification indisponible', 'La vérification anti-robot n’a pas pu se charger. Recharge la page et réessaie.');
       return;
     }
 
@@ -1414,8 +1491,16 @@ function getPortfolioConfigValue(path) {
       form.reset();
     } catch (err) {
       console.error('[EmailJS]', err);
-      showAlert('error', 'Envoi impossible', 'Réessaie dans un instant ou contacte-moi directement par email.');
+      const tooFast = err && err.status === 429;
+      showAlert(
+        'error',
+        tooFast ? 'Patiente un instant' : 'Envoi impossible',
+        tooFast
+          ? 'Un message vient d’être envoyé. Réessaie dans quelques secondes.'
+          : 'Réessaie dans un instant ou contacte-moi directement par email.'
+      );
     } finally {
+      resetCaptcha();
       btn.disabled = false;
       btn.classList.remove('sending');
       btn.textContent = translations[window.getCurrentLang?.() || 'fr']['contact.submit'];

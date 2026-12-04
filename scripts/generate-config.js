@@ -42,6 +42,7 @@ window.EMAILJS_CONFIG = ${JSON.stringify({
   serviceId: env.EMAILJS_SERVICE_ID,
   templateId: env.EMAILJS_TEMPLATE_ID,
   publicKey: env.EMAILJS_PUBLIC_KEY,
+  recaptchaSiteKey: env.RECAPTCHA_SITE_KEY || '',
 }, null, 2)};
 
 window.SCHEDULING_CONFIG = ${JSON.stringify({

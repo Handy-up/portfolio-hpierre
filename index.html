@@ -494,6 +494,12 @@
           <textarea class="form-textarea" id="message" name="message" rows="5" placeholder="Décrivez votre projet..."></textarea>
         </div>
         <input type="hidden" id="contact-time" name="time">
+        <!-- Piège anti-robots : invisible pour les humains, doit rester vide -->
+        <div class="form-hp" aria-hidden="true">
+          <label for="website">Site web</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-captcha" id="contact-captcha" hidden></div>
         <button type="submit" class="btn-submit" data-i18n="contact.submit">Envoyer le message</button>
       </form>
     </div>
