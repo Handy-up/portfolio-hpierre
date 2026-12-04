@@ -276,7 +276,32 @@
 
 /* ── Scroll Reveal ────────────────────────────────────────── */
 (function initReveal() {
+  // Bandeau défilant des outils : on duplique les pastilles pour une boucle sans couture
+  const tools = document.querySelector('.skills-tools');
+  if (tools && !tools.querySelector('.skills-tools-track')) {
+    const chips = [...tools.children];
+    chips.forEach(c => c.classList.remove('reveal', 'reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3'));
+    const track = document.createElement('div');
+    track.className = 'skills-tools-track';
+    chips.forEach(c => track.appendChild(c));
+    chips.forEach(c => {
+      const clone = c.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+    tools.appendChild(track);
+    tools.classList.add('reveal');
+  }
+
+  // Révélation au défilement : décalage en cascade des éléments frères (grilles)
   const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  els.forEach(el => {
+    if (el.closest('#about')) return;               // le hero garde son animation d'arrivée
+    const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const i = siblings.indexOf(el);
+    el.style.transitionDelay = (i > 0 ? Math.min(i, 6) * 110 : 0) + 'ms';
+  });
+
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -284,7 +309,7 @@
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.18, rootMargin: '0px 0px -80px 0px' });
   els.forEach(el => obs.observe(el));
 })();
 
