@@ -2107,13 +2107,56 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 .edu-badge-green { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 
+/* ============================================================
+   HERO — grande photo fondue dans le fond du site (desktop seulement)
+   Le décor de la photo (écran, enseigne Handy.dev, étagère) se prolonge
+   dans la page : bords fondus par masque vers la couleur du fond.
+   ============================================================ */
+@media (min-width: 1025px) {
+  #about { background: var(--bg-deep); }
+  .hero-inner {
+    position: static;
+    grid-template-columns: minmax(0, 560px);
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-avatar-wrap {
+    position: absolute;
+    top: var(--nav-h); right: 0; bottom: 0;
+    width: auto;
+    aspect-ratio: 3 / 2;          /* format d'origine : écran + enseigne visibles */
+    z-index: 1;
+    display: block;
+    pointer-events: none;
+  }
+  .hero-avatar-bg, .hero-avatar-ring { display: none; }
+  .hero-avatar-img {
+    width: 100%; height: 100%;
+    border: 0; border-radius: 0;
+    background: none;
+    object-fit: cover;
+    object-position: center;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 22%, rgba(0,0,0,0.7) 36%, #000 50%, #000 90%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 22%, rgba(0,0,0,0.7) 36%, #000 50%, #000 90%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+            mask-composite: intersect;
+  }
+}
+
+/* Écrans de portable étroits : on décale la photo pour libérer le texte */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .hero-inner { grid-template-columns: minmax(0, 450px); }
+  .hero-avatar-wrap { right: -9%; }
+}
+
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .hero-dot-grid { display:none; }
   .hero-inner { grid-template-columns:1fr; }
-  .hero-avatar-wrap { order:-1; justify-content:flex-start; margin-bottom:-1rem; }
-  .hero-avatar-bg, .hero-avatar-ring { display:none; }
-  .hero-avatar-img { width:150px; height:150px; border:3px solid var(--accent-border); }
+  .hero-avatar-wrap { display:none; }
   .skills-header { grid-template-columns:1fr; gap:1.5rem; }
   .skills-featured { grid-template-columns:repeat(2, 1fr); }
   .projects-grid { grid-template-columns:repeat(2, 1fr); }
