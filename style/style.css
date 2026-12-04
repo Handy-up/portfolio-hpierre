@@ -78,57 +78,43 @@ body {
   border: 0 !important;
 }
 
-/* ── Cursor — editor focus ────────────────────────────────── */
+/* ── Curseur — point plein + anneau plein qui suit avec inertie ── */
 .cursor-dot {
   position: fixed;
-  width: 2px;
-  height: 16px;
+  width: 8px;
+  height: 8px;
   background: var(--accent);
-  border-radius: 999px;
+  border: 2px solid var(--bg-deep);
+  border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  mix-blend-mode: screen;
-  box-shadow: none;
-  transition: opacity 0.3s, width 0.2s, height 0.2s, transform 0.2s, background 0.2s;
+  transition: opacity 0.25s, width 0.25s var(--ease-out), height 0.25s var(--ease-out), background 0.2s;
 }
-.cursor-dot.hover {
-  width: 18px;
-  height: 2px;
-  background: var(--accent-hover);
-}
+.cursor-dot.hover { width: 12px; height: 12px; background: #FFFFFF; }
+.cursor-dot.down  { width: 5px; height: 5px; }
 
 .cursor-ring {
   position: fixed;
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 8px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) left top / 9px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) left top / 1px 9px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) right top / 9px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) right top / 1px 9px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) left bottom / 9px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) left bottom / 1px 9px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) right bottom / 9px 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) right bottom / 1px 9px no-repeat;
-  opacity: 0.62;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 1px var(--bg-deep), inset 0 0 0 1px var(--bg-deep);
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
+  will-change: transform, left, top;
   transition:
     width 0.35s var(--ease-out),
     height 0.35s var(--ease-out),
-    opacity 0.25s,
-    transform 0.35s var(--ease-out);
+    border-width 0.35s var(--ease-out),
+    border-color 0.25s,
+    opacity 0.25s;
 }
-.cursor-ring.hover {
-  width: 46px;
-  height: 30px;
-  opacity: 0.9;
-  transform: translate(-50%, -50%) scale(1.04);
-}
+.cursor-ring.hover { width: 58px; height: 58px; border-width: 3px; border-color: #FFFFFF; }
+.cursor-ring.down  { width: 26px; height: 26px; border-width: 4px; }
 
 /* ── Navbar ───────────────────────────────────────────────── */
 .navbar {
@@ -441,9 +427,9 @@ body {
   position: absolute;
   inset: 0;
   z-index: 0;
-  opacity: 0.68;
-  mask-image: linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.68) 58%, rgba(0,0,0,0.25));
-  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.68) 58%, rgba(0,0,0,0.25));
+  opacity: 0.82;
+  mask-image: linear-gradient(90deg, #000, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.32));
+  -webkit-mask-image: linear-gradient(90deg, #000, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.32));
 }
 .hero-dot-grid__canvas {
   position: absolute;
@@ -2150,6 +2136,12 @@ footer { border-top:1px solid var(--border); padding:1.75rem 2rem; }
 @media (min-width: 1025px) and (max-width: 1280px) {
   .hero-inner { grid-template-columns: minmax(0, 450px); }
   .hero-avatar-wrap { right: -9%; }
+}
+
+/* Très grands écrans : le bloc texte se rapproche de la photo */
+@media (min-width: 1600px) {
+  .hero-inner { padding-left: clamp(0px, calc((100vw - 1600px) * 0.3 + 50px), 180px); grid-template-columns: minmax(0, 500px); }
+  .hero-avatar-wrap { right: -2%; }
 }
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */

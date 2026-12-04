@@ -24,13 +24,23 @@
     dot.style.top  = my + 'px';
   });
 
+  // Anneau avec inertie : il s'étire dans le sens du mouvement puis reprend sa forme
+  let stretch = 0, angle = 0;
   (function animateRing() {
-    rx += (mx - rx) * 0.13;
-    ry += (my - ry) * 0.13;
+    const dx = mx - rx, dy = my - ry;
+    rx += dx * 0.16;
+    ry += dy * 0.16;
+    const speed = Math.min(Math.hypot(dx, dy) / 140, 0.35);
+    stretch += (speed - stretch) * 0.2;
+    if (Math.hypot(dx, dy) > 0.5) angle = Math.atan2(dy, dx);
     ring.style.left = rx + 'px';
     ring.style.top  = ry + 'px';
+    ring.style.transform = `translate(-50%, -50%) rotate(${angle}rad) scale(${1 + stretch}, ${1 - stretch * 0.6})`;
     requestAnimationFrame(animateRing);
   })();
+
+  document.addEventListener('mousedown', () => { ring.classList.add('down'); dot.classList.add('down'); });
+  document.addEventListener('mouseup',   () => { ring.classList.remove('down'); dot.classList.remove('down'); });
 
   const hoverEls = 'a, button, .skill-featured-card, .skill-chip, .project-card, .edu-card';
   document.querySelectorAll(hoverEls).forEach(el => {
@@ -68,8 +78,8 @@
   const config = {
     dotSize: 3,
     gap: 72,
-    baseColor: { r: 62, g: 207, b: 142, a: 0.18 },
-    activeColor: { r: 62, g: 207, b: 142, a: 0.82 },
+    baseColor: { r: 62, g: 207, b: 142, a: 0.26 },
+    activeColor: { r: 62, g: 207, b: 142, a: 0.95 },
     proximity: 260,
     shockRadius: 150,
     shockStrength: 14,
