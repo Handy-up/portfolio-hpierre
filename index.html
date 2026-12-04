@@ -130,7 +130,6 @@
     <div class="hero-content">
       <div class="hero-topline reveal">
         <div class="hero-status">
-          <span class="status-dot"></span>
           <span class="status-text">open_to_collaborate<span class="status-cursor">_</span></span>
         </div>
         <button class="meet-chip" type="button" id="book-meet-btn">
@@ -161,6 +160,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           <span data-i18n="hero.github">Voir GitHub</span>
         </button>
+        <svg class="hero-scribble" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M58 40c-6-14-22-6-16 2 5 6 12-6 4-14C38 20 22 20 8 26"/><path d="M14 18 7 26l9 4"/></svg>
       </div>
 
       <div class="hero-stats reveal">
@@ -193,8 +193,7 @@
   <!-- Header -->
   <div class="skills-header">
     <div>
-      <div class="section-label reveal" data-i18n="skills.label">Stack technique</div>
-      <h2 class="section-title reveal reveal-delay-1" id="skills-title" data-i18n="skills.title">Compétences</h2>
+      <h2 class="section-title reveal reveal-delay-1" id="skills-title"><span data-i18n="skills.title.a">Mes</span> <em class="title-accent" data-i18n="skills.title.b">compétences</em></h2>
     </div>
     <div>
       <p class="section-desc reveal reveal-delay-2">
@@ -211,7 +210,7 @@
   <div class="skills-featured">
 
     <!-- React -->
-    <div class="skill-featured-card reveal"
+    <div class="skill-featured-card is-active reveal"
       style="--skill-color: rgba(97,218,251,0.25); --skill-glow: radial-gradient(circle at 50% 0%, rgba(97,218,251,0.07), transparent 60%); --skill-color-raw: #61DAFB;">
       <div class="skill-icon-wrap">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -312,8 +311,7 @@
 <!-- ─────────────────── PROJECTS ──────────────────────────── -->
 <section class="section-projects-wrap" aria-labelledby="projects-title">
   <div id="projects" class="projects-inner">
-    <div class="section-label reveal" data-i18n="projects.label">Travaux récents</div>
-    <h2 class="section-title reveal reveal-delay-1" id="projects-title" data-i18n="projects.title">Projets</h2>
+    <h2 class="section-title reveal reveal-delay-1" id="projects-title"><span data-i18n="projects.title.a">Projets</span> <em class="title-accent" data-i18n="projects.title.b">récents</em></h2>
     <p class="section-desc reveal reveal-delay-2">
       <span data-i18n="projects.desc">Des projets concrets de Pierre Handy, construits pour résoudre de vrais problèmes avec une approche produit, UI/UX et développement logiciel moderne.</span>
     </p>
@@ -411,11 +409,56 @@
   </div>
 </section>
 
+<!-- ─────────────────── PROCESSUS ─────────────────────────── -->
+<section class="section-process-wrap" aria-labelledby="process-title">
+  <div id="process" class="process-inner">
+    <h2 class="section-title reveal reveal-delay-1" id="process-title"><span data-i18n="process.title.a">De l'idée au</span> <em class="title-accent" data-i18n="process.title.b">produit livré</em></h2>
+    <p class="section-desc reveal reveal-delay-2"><span data-i18n="process.desc">Une démarche simple et transparente, de la première discussion jusqu'à la mise en production.</span></p>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <span class="process-num" aria-hidden="true">01</span>
+        <div class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3 class="process-title" data-i18n="process.s1.title">Écoute</h3>
+        <p class="process-desc" data-i18n="process.s1.desc">Comprendre vos objectifs, vos utilisateurs et vos contraintes.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <span class="process-num" aria-hidden="true">02</span>
+        <div class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3 class="process-title" data-i18n="process.s2.title">Analyse</h3>
+        <p class="process-desc" data-i18n="process.s2.desc">Étudier le besoin et l'existant, puis choisir la bonne stack.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <span class="process-num" aria-hidden="true">03</span>
+        <div class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3 class="process-title" data-i18n="process.s3.title">Architecture</h3>
+        <p class="process-desc" data-i18n="process.s3.desc">Structurer les données, les écrans et les API.</p>
+      </div>
+      <div class="process-step reveal">
+        <span class="process-num" aria-hidden="true">04</span>
+        <div class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3 class="process-title" data-i18n="process.s4.title">Développement</h3>
+        <p class="process-desc" data-i18n="process.s4.desc">Construire par itérations, avec un code propre et maintenable.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <span class="process-num" aria-hidden="true">05</span>
+        <div class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <h3 class="process-title" data-i18n="process.s5.title">Tests</h3>
+        <p class="process-desc" data-i18n="process.s5.desc">Valider sur web et mobile, corriger et optimiser.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <span class="process-num" aria-hidden="true">06</span>
+        <div class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <h3 class="process-title" data-i18n="process.s6.title">Livraison</h3>
+        <p class="process-desc" data-i18n="process.s6.desc">Déployer, documenter et assurer le suivi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ─────────────────── EDUCATION ─────────────────────────── -->
 <section class="section-edu-wrap" aria-labelledby="education-title">
   <div id="education" class="edu-inner">
-    <div class="section-label reveal" data-i18n="education.label">Parcours académique</div>
-    <h2 class="section-title reveal reveal-delay-1" id="education-title" data-i18n="education.title">Formations</h2>
+    <h2 class="section-title reveal reveal-delay-1" id="education-title"><span data-i18n="education.title.a">Mon</span> <em class="title-accent" data-i18n="education.title.b">parcours</em></h2>
 
     <div class="edu-grid">
 
@@ -467,8 +510,7 @@
 <!-- ─────────────────── CONTACT ───────────────────────────── -->
 <section class="section-contact-wrap" aria-labelledby="contact-title">
   <div id="contact" class="contact-inner">
-    <div class="section-label reveal" style="margin:0 auto 0.75rem; width:fit-content;" data-i18n="contact.label">Travaillons ensemble</div>
-    <h2 class="section-title reveal reveal-delay-1" id="contact-title">Contact</h2>
+    <h2 class="section-title reveal reveal-delay-1" id="contact-title"><span data-i18n="contact.title.a">Parlons de</span> <em class="title-accent" data-i18n="contact.title.b">votre projet</em></h2>
     <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;">
       <span data-i18n="contact.desc">Un projet logiciel, une opportunité produit ou une collaboration tech/finance à Montréal ou à distance ? Je suis disponible. Réponse sous 24h.</span>
     </p>

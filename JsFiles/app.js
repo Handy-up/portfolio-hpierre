@@ -24,13 +24,23 @@
     dot.style.top  = my + 'px';
   });
 
+  // Anneau avec inertie : il s'étire dans le sens du mouvement puis reprend sa forme
+  let stretch = 0, angle = 0;
   (function animateRing() {
-    rx += (mx - rx) * 0.13;
-    ry += (my - ry) * 0.13;
+    const dx = mx - rx, dy = my - ry;
+    rx += dx * 0.16;
+    ry += dy * 0.16;
+    const speed = Math.min(Math.hypot(dx, dy) / 140, 0.35);
+    stretch += (speed - stretch) * 0.2;
+    if (Math.hypot(dx, dy) > 0.5) angle = Math.atan2(dy, dx);
     ring.style.left = rx + 'px';
     ring.style.top  = ry + 'px';
+    ring.style.transform = `translate(-50%, -50%) rotate(${angle}rad) scale(${1 + stretch}, ${1 - stretch * 0.6})`;
     requestAnimationFrame(animateRing);
   })();
+
+  document.addEventListener('mousedown', () => { ring.classList.add('down'); dot.classList.add('down'); });
+  document.addEventListener('mouseup',   () => { ring.classList.remove('down'); dot.classList.remove('down'); });
 
   const hoverEls = 'a, button, .skill-featured-card, .skill-chip, .project-card, .edu-card';
   document.querySelectorAll(hoverEls).forEach(el => {
@@ -68,8 +78,8 @@
   const config = {
     dotSize: 3,
     gap: 72,
-    baseColor: { r: 62, g: 207, b: 142, a: 0.18 },
-    activeColor: { r: 62, g: 207, b: 142, a: 0.82 },
+    baseColor: { r: 62, g: 207, b: 142, a: 0.26 },
+    activeColor: { r: 62, g: 207, b: 142, a: 0.95 },
     proximity: 260,
     shockRadius: 150,
     shockStrength: 14,
@@ -266,7 +276,32 @@
 
 /* ── Scroll Reveal ────────────────────────────────────────── */
 (function initReveal() {
+  // Bandeau défilant des outils : on duplique les pastilles pour une boucle sans couture
+  const tools = document.querySelector('.skills-tools');
+  if (tools && !tools.querySelector('.skills-tools-track')) {
+    const chips = [...tools.children];
+    chips.forEach(c => c.classList.remove('reveal', 'reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3'));
+    const track = document.createElement('div');
+    track.className = 'skills-tools-track';
+    chips.forEach(c => track.appendChild(c));
+    chips.forEach(c => {
+      const clone = c.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+    tools.appendChild(track);
+    tools.classList.add('reveal');
+  }
+
+  // Révélation au défilement : décalage en cascade des éléments frères (grilles)
   const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  els.forEach(el => {
+    if (el.closest('#about')) return;               // le hero garde son animation d'arrivée
+    const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const i = siblings.indexOf(el);
+    el.style.transitionDelay = (i > 0 ? Math.min(i, 6) * 110 : 0) + 'ms';
+  });
+
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -274,7 +309,7 @@
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.18, rootMargin: '0px 0px -80px 0px' });
   els.forEach(el => obs.observe(el));
 })();
 
@@ -296,6 +331,30 @@ const translations = {
     'stats.study': "Ans d'études",
     'skills.label': 'Stack technique',
     'skills.title': 'Compétences',
+    'skills.title.a': 'Mes',
+    'skills.title.b': 'compétences',
+    'projects.title.a': 'Projets',
+    'projects.title.b': 'récents',
+    'education.title.a': 'Mon',
+    'education.title.b': 'parcours',
+    'contact.title.a': 'Parlons de',
+    'contact.title.b': 'votre projet',
+    'process.label': 'Méthode',
+    'process.title.a': "De l'idée au",
+    'process.title.b': 'produit livré',
+    'process.desc': "Une démarche simple et transparente, de la première discussion jusqu'à la mise en production.",
+    'process.s1.title': 'Écoute',
+    'process.s1.desc': 'Comprendre vos objectifs, vos utilisateurs et vos contraintes.',
+    'process.s2.title': 'Analyse',
+    'process.s2.desc': "Étudier le besoin et l'existant, puis choisir la bonne stack.",
+    'process.s3.title': 'Architecture',
+    'process.s3.desc': 'Structurer les données, les écrans et les API.',
+    'process.s4.title': 'Développement',
+    'process.s4.desc': 'Construire par itérations, avec un code propre et maintenable.',
+    'process.s5.title': 'Tests',
+    'process.s5.desc': 'Valider sur web et mobile, corriger et optimiser.',
+    'process.s6.title': 'Livraison',
+    'process.s6.desc': 'Déployer, documenter et assurer le suivi.',
     'skills.desc': "Mon stack principal tourne autour de l'écosystème JavaScript moderne — React, Next.js, mobile development et outils de production robustes pour construire des produits web performants.",
     'skills.certifications': 'Voir mes certifications',
     'projects.label': 'Travaux récents',
@@ -331,6 +390,30 @@ const translations = {
     'stats.study': 'Years studying',
     'skills.label': 'Technical stack',
     'skills.title': 'Skills',
+    'skills.title.a': 'My',
+    'skills.title.b': 'skills',
+    'projects.title.a': 'Recent',
+    'projects.title.b': 'projects',
+    'education.title.a': 'My',
+    'education.title.b': 'education',
+    'contact.title.a': "Let's talk about",
+    'contact.title.b': 'your project',
+    'process.label': 'Process',
+    'process.title.a': 'From idea to',
+    'process.title.b': 'shipped product',
+    'process.desc': 'A simple, transparent approach, from the first conversation to production.',
+    'process.s1.title': 'Listen',
+    'process.s1.desc': 'Understand your goals, your users and your constraints.',
+    'process.s2.title': 'Research',
+    'process.s2.desc': 'Study the need and what exists, then pick the right stack.',
+    'process.s3.title': 'Architecture',
+    'process.s3.desc': 'Structure the data, screens and APIs.',
+    'process.s4.title': 'Development',
+    'process.s4.desc': 'Build iteratively, with clean, maintainable code.',
+    'process.s5.title': 'Testing',
+    'process.s5.desc': 'Validate on web and mobile, fix and optimize.',
+    'process.s6.title': 'Delivery',
+    'process.s6.desc': 'Deploy, document and provide follow-up.',
     'skills.desc': 'My core stack is centered on the modern JavaScript ecosystem — React, Next.js, mobile development and robust production tooling for performant web products.',
     'skills.certifications': 'View certifications',
     'projects.label': 'Recent work',
